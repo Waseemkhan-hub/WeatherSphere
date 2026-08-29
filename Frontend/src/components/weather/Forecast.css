@@ -1,0 +1,38 @@
+.wx-forecast__head {
+  margin-bottom: var(--space-md);
+}
+
+.wx-forecast__head h2 {
+  font-size: var(--fs-h2);
+  color: var(--text-primary);
+}
+
+.wx-forecast__sub {
+  color: var(--text-muted);
+  font-size: var(--fs-small);
+  margin-top: 0.3rem;
+}
+
+.wx-forecast__list {
+  display: flex;
+  gap: var(--space-sm);
+  overflow-x: auto;
+  padding-bottom: var(--space-2xs);
+  scroll-snap-type: x proximity;
+}
+
+.wx-forecast__empty {
+  color: var(--text-muted);
+  padding: var(--space-lg);
+  text-align: center;
+  border: 1px dashed var(--glass-border);
+  border-radius: var(--radius-md);
+}
+
+@media (min-width: 860px) {
+  .wx-forecast__list {
+    overflow-x: visible;
+    flex-wrap: wrap;
+  }
+  .wx-fcard { flex: 1 1 0; }
+}

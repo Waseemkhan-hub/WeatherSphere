@@ -1,0 +1,35 @@
+.wx-about__card {
+  padding: var(--space-lg);
+  border-radius: var(--radius-lg);
+  background: var(--glass-fill);
+  border: 1px solid var(--glass-border);
+  backdrop-filter: blur(var(--blur-glass));
+  -webkit-backdrop-filter: blur(var(--blur-glass));
+  max-width: 720px;
+}
+
+.wx-about__card h2 {
+  font-size: var(--fs-h2);
+  color: var(--text-primary);
+  margin: var(--space-xs) 0 var(--space-sm);
+}
+
+.wx-about__body {
+  color: var(--text-secondary);
+  font-size: var(--fs-small);
+  line-height: 1.7;
+  margin-bottom: var(--space-sm);
+}
+
+.wx-about__footer {
+  margin-top: var(--space-md);
+  padding-top: var(--space-sm);
+  border-top: 1px solid var(--glass-border);
+}
+
+.wx-about__credit {
+  font-family: var(--font-mono);
+  font-size: var(--fs-tiny);
+  color: var(--text-muted);
+  letter-spacing: 0.03em;
+}

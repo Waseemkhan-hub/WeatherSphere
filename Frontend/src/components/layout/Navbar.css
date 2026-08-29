@@ -1,0 +1,177 @@
+.wx-nav {
+  position: sticky;
+  top: 0;
+  z-index: 50;
+  height: var(--nav-height);
+  display: flex;
+  align-items: center;
+  background: transparent;
+  border-bottom: 1px solid transparent;
+  transition: background var(--dur-base) var(--ease-out), border-color var(--dur-base) var(--ease-out), backdrop-filter var(--dur-base);
+}
+
+.wx-nav--scrolled {
+  background: var(--glass-fill-strong);
+  backdrop-filter: blur(var(--blur-glass));
+  -webkit-backdrop-filter: blur(var(--blur-glass));
+  border-bottom-color: var(--glass-border);
+}
+
+.wx-nav__inner {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: var(--space-md);
+  height: 100%;
+}
+
+.wx-nav__brand {
+  display: inline-flex;
+  align-items: center;
+  gap: var(--space-2xs);
+  text-decoration: none;
+  color: var(--text-primary);
+}
+
+.wx-nav__mark {
+  display: inline-flex;
+  width: 34px;
+  height: 34px;
+  align-items: center;
+  justify-content: center;
+  border-radius: var(--radius-sm);
+  background: var(--glass-fill);
+  border: 1px solid var(--glass-border);
+}
+
+.wx-nav__name {
+  font-family: var(--font-display);
+  font-size: 1.15rem;
+  font-weight: 500;
+  letter-spacing: -0.01em;
+}
+
+.wx-nav__links {
+  display: flex;
+  align-items: center;
+  gap: var(--space-xs);
+}
+
+.wx-nav__link {
+  padding: 0.5rem 0.9rem;
+  border-radius: var(--radius-pill);
+  font-size: var(--fs-small);
+  color: var(--text-secondary);
+  transition: color var(--dur-fast), background var(--dur-fast);
+}
+
+.wx-nav__link:hover {
+  color: var(--text-primary);
+  background: var(--glass-highlight);
+}
+
+.wx-nav__actions {
+  display: flex;
+  align-items: center;
+  gap: var(--space-2xs);
+}
+
+.wx-nav__icon-btn {
+  width: 38px;
+  height: 38px;
+  border-radius: 50%;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  background: var(--glass-fill);
+  border: 1px solid var(--glass-border);
+  font-size: 0.95rem;
+  transition: transform var(--dur-fast), border-color var(--dur-fast);
+}
+.wx-nav__icon-btn:hover { transform: translateY(-1px); border-color: var(--glass-border-strong); }
+
+.wx-nav__locate {
+  display: inline-flex;
+  align-items: center;
+  gap: var(--space-2xs);
+  padding: 0.55rem 1.1rem;
+  border-radius: var(--radius-pill);
+  background: var(--glass-fill);
+  border: 1px solid var(--glass-border);
+  font-size: var(--fs-small);
+  font-weight: 500;
+  color: var(--text-primary);
+  transition: border-color var(--dur-fast), transform var(--dur-fast), box-shadow var(--dur-fast);
+  white-space: nowrap;
+}
+.wx-nav__locate:hover:not(:disabled) {
+  border-color: var(--horizon-500);
+  box-shadow: var(--shadow-glow-horizon);
+  transform: translateY(-1px);
+}
+
+.wx-nav__locate-dot {
+  width: 7px;
+  height: 7px;
+  border-radius: 50%;
+  background: var(--aurora-400);
+  box-shadow: 0 0 8px var(--aurora-400);
+}
+
+.wx-nav__burger {
+  display: none;
+  flex-direction: column;
+  gap: 4px;
+  width: 38px;
+  height: 38px;
+  align-items: center;
+  justify-content: center;
+  border-radius: var(--radius-sm);
+  background: var(--glass-fill);
+  border: 1px solid var(--glass-border);
+}
+.wx-nav__burger span {
+  width: 16px;
+  height: 1.5px;
+  background: var(--text-primary);
+  border-radius: 1px;
+}
+
+.wx-nav__sheet {
+  position: absolute;
+  top: 100%;
+  left: 0;
+  right: 0;
+  display: flex;
+  flex-direction: column;
+  padding: var(--space-sm);
+  gap: var(--space-3xs);
+  background: var(--glass-fill-strong);
+  backdrop-filter: blur(var(--blur-glass-strong));
+  border-bottom: 1px solid var(--glass-border);
+  animation: wx-fade-up var(--dur-base) var(--ease-out);
+}
+
+.wx-nav__sheet-link {
+  text-align: left;
+  padding: 0.85rem 1rem;
+  border-radius: var(--radius-sm);
+  color: var(--text-secondary);
+  font-size: var(--fs-body);
+}
+.wx-nav__sheet-link:hover { background: var(--glass-highlight); color: var(--text-primary); }
+.wx-nav__sheet-link--accent { color: var(--horizon-500); font-weight: 600; }
+
+@media (max-width: 860px) {
+  .wx-nav__links { display: none; }
+  .wx-nav__burger { display: inline-flex; }
+}
+
+@media (max-width: 640px) {
+  .wx-nav__locate-label {
+    display: none;
+  }
+  .wx-nav__locate {
+    padding: 0.6rem;
+  }
+}

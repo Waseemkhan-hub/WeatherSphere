@@ -1,0 +1,90 @@
+.wx-wform {
+  display: flex;
+  flex-direction: column;
+  gap: var(--space-md);
+}
+
+.wx-wform__row {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: var(--space-sm);
+}
+
+.wx-wform__field {
+  display: flex;
+  flex-direction: column;
+  gap: 0.4rem;
+}
+
+.wx-wform__field label {
+  font-size: var(--fs-tiny);
+  color: var(--text-muted);
+  text-transform: uppercase;
+  letter-spacing: 0.05em;
+}
+
+.wx-wform__field input {
+  padding: 0.75rem 0.9rem;
+  border-radius: var(--radius-sm);
+  background: rgba(255, 255, 255, 0.04);
+  border: 1px solid var(--glass-border);
+  color: var(--text-primary);
+  font-size: var(--fs-small);
+  outline: none;
+  color-scheme: dark;
+  transition: border-color var(--dur-fast), background var(--dur-fast);
+}
+.wx-wform__field input:focus {
+  border-color: var(--horizon-500);
+  background: rgba(255, 255, 255, 0.06);
+}
+.wx-wform__field input[aria-invalid="true"] {
+  border-color: var(--flare-400);
+}
+
+.wx-wform__error {
+  font-size: var(--fs-tiny);
+  color: var(--flare-400);
+}
+
+.wx-wform__banner {
+  padding: 0.7rem 0.9rem;
+  border-radius: var(--radius-sm);
+  font-size: var(--fs-small);
+}
+.wx-wform__banner--error { background: rgba(255,107,122,0.12); color: var(--flare-400); border: 1px solid rgba(255,107,122,0.3); }
+.wx-wform__banner--success { background: rgba(109,211,199,0.12); color: var(--aurora-400); border: 1px solid rgba(109,211,199,0.3); }
+
+.wx-wform__actions {
+  display: flex;
+  justify-content: flex-end;
+  gap: var(--space-2xs);
+  margin-top: var(--space-2xs);
+}
+
+.wx-wform__cancel {
+  padding: 0.7rem 1.1rem;
+  border-radius: var(--radius-pill);
+  color: var(--text-secondary);
+  font-size: var(--fs-small);
+}
+.wx-wform__cancel:hover { color: var(--text-primary); }
+
+.wx-wform__submit {
+  padding: 0.7rem 1.4rem;
+  border-radius: var(--radius-pill);
+  background: var(--grad-accent);
+  color: var(--text-on-accent);
+  font-weight: 600;
+  font-size: var(--fs-small);
+  min-width: 130px;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  transition: transform var(--dur-fast), box-shadow var(--dur-fast);
+}
+.wx-wform__submit:hover:not(:disabled) { transform: translateY(-1px); box-shadow: var(--shadow-glow-horizon); }
+
+@media (max-width: 420px) {
+  .wx-wform__row { grid-template-columns: 1fr; }
+}

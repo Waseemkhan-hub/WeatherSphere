@@ -1,0 +1,54 @@
+.wx-toast-stack {
+  position: fixed;
+  top: calc(var(--nav-height) + 16px);
+  right: var(--space-sm);
+  z-index: 300;
+  display: flex;
+  flex-direction: column;
+  gap: var(--space-2xs);
+  width: min(360px, calc(100vw - 2 * var(--space-sm)));
+}
+
+.wx-toast {
+  display: flex;
+  align-items: flex-start;
+  gap: var(--space-2xs);
+  padding: 0.85rem 1rem;
+  border-radius: var(--radius-md);
+  background: var(--glass-fill-strong);
+  border: 1px solid var(--glass-border-strong);
+  backdrop-filter: blur(var(--blur-glass-strong));
+  -webkit-backdrop-filter: blur(var(--blur-glass-strong));
+  box-shadow: var(--shadow-float);
+  animation: wx-fade-up var(--dur-base) var(--ease-out);
+}
+
+.wx-toast__icon {
+  flex-shrink: 0;
+  width: 20px;
+  height: 20px;
+  border-radius: 50%;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  font-size: 0.7rem;
+  font-weight: 700;
+  margin-top: 1px;
+}
+.wx-toast--success .wx-toast__icon { background: rgba(109,211,199,0.18); color: var(--aurora-400); }
+.wx-toast--error .wx-toast__icon { background: rgba(255,107,122,0.18); color: var(--flare-400); }
+.wx-toast--info .wx-toast__icon { background: rgba(242,166,90,0.18); color: var(--horizon-500); }
+
+.wx-toast__message {
+  flex: 1;
+  font-size: var(--fs-small);
+  color: var(--text-primary);
+}
+
+.wx-toast__close {
+  flex-shrink: 0;
+  color: var(--text-muted);
+  font-size: 0.7rem;
+  padding: 0.2rem;
+}
+.wx-toast__close:hover { color: var(--text-primary); }

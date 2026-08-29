@@ -1,0 +1,100 @@
+.wx-current {
+  animation: wx-fade-up var(--dur-slow) var(--ease-out);
+}
+
+.wx-current__eyebrow {
+  margin-bottom: var(--space-xs);
+}
+
+.wx-current__place {
+  font-size: var(--fs-h1);
+  color: var(--text-primary);
+  margin-bottom: var(--space-sm);
+}
+
+.wx-current__country {
+  color: var(--text-secondary);
+  font-weight: 400;
+}
+
+.wx-current__map-link {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.4rem;
+  margin-bottom: var(--space-sm);
+  padding: 0.45rem 0.75rem;
+  border: 1px solid var(--glass-border-strong);
+  border-radius: var(--radius-pill);
+  background: rgba(255, 255, 255, 0.07);
+  color: var(--text-primary);
+  font-size: var(--fs-small);
+  font-weight: 500;
+  text-decoration: none;
+  transition: background var(--dur-fast), border-color var(--dur-fast), transform var(--dur-fast);
+}
+
+.wx-current__map-link:hover {
+  background: rgba(255, 255, 255, 0.13);
+  border-color: var(--horizon-500);
+  transform: translateY(-1px);
+}
+
+.wx-current__map-link:focus-visible {
+  outline: 2px solid var(--horizon-500);
+  outline-offset: 3px;
+}
+
+.wx-current__row {
+  display: flex;
+  align-items: flex-end;
+  gap: var(--space-md);
+  flex-wrap: wrap;
+}
+
+.wx-current__temp {
+  font-family: var(--font-display);
+  font-size: var(--fs-hero);
+  font-weight: 300;
+  line-height: 0.9;
+  background: linear-gradient(180deg, #ffffff 0%, #d9e3f5 55%, var(--horizon-500) 130%);
+  -webkit-background-clip: text;
+  background-clip: text;
+  color: transparent;
+  letter-spacing: -0.02em;
+}
+
+.wx-current__meta {
+  display: flex;
+  flex-direction: column;
+  gap: 0.35rem;
+  padding-bottom: 0.6rem;
+}
+
+.wx-current__glyph {
+  color: var(--horizon-500);
+  margin-bottom: 0.15rem;
+}
+
+.wx-current__condition {
+  font-size: var(--fs-h3);
+  font-weight: 500;
+  color: var(--text-primary);
+}
+
+.wx-current__feels {
+  font-size: var(--fs-small);
+  color: var(--text-secondary);
+  font-family: var(--font-mono);
+}
+
+@media (max-width: 640px) {
+  .wx-current__map-link {
+    justify-content: center;
+    width: 100%;
+  }
+
+  .wx-current__row {
+    align-items: flex-start;
+    gap: var(--space-sm);
+  }
+}
