@@ -64,10 +64,12 @@ export function useWeather() {
     try {
       if (MOCK_MODE) {
         await wait(MOCK_DELAY);
-        setWeather({
+        const weatherRes = {
           ...mockCurrentWeather,
           location: { ...mockCurrentWeather.location, latitude: lat, longitude: lon },
-        });
+        };
+        setWeather(weatherRes);
+        setLastQuery(weatherRes.location.name);
         setAirQuality(mockAirQuality);
         setStatus('success');
         return;
@@ -75,6 +77,7 @@ export function useWeather() {
 
       const weatherRes = await weatherApi.getCurrentAndForecastByCoords(lat, lon);
       setWeather(weatherRes);
+      setLastQuery(weatherRes.location.name);
       setStatus('success');
     } catch (err) {
       const apiErr = err instanceof ApiError ? err : new ApiError(err.message, 0, 'network');

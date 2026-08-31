@@ -1,9 +1,13 @@
-import { useState } from 'react';
+import { useEffect, useState } from 'react';
 import './SearchBar.css';
 
 export default function SearchBar({ onSearch, disabled, defaultValue = '' }) {
   const [value, setValue] = useState(defaultValue);
   const [touched, setTouched] = useState(false);
+
+  useEffect(() => {
+    setValue(defaultValue);
+  }, [defaultValue]);
 
   const trimmedInvalid = touched && !value.trim();
 
